@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Light theme colors */
+    --bg-primary: 0 0 0; /* neutral-950 */
+    --bg-secondary: 10 10 10; /* neutral-900 */
+    --bg-tertiary: 26 26 26; /* neutral-800 */
+    --bg-hover: 42 42 42; /* neutral-700 */
+    --text-primary: 228 228 231; /* neutral-200 */
+    --text-secondary: 161 161 170; /* neutral-400 */
+    --text-muted: 39 39 42; /* neutral-100 */
+    --border: 39 39 42; /* neutral-100 */
+    --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Dark theme colors (same as current dark theme) */
+    --bg-primary: 0 0 0;
+    --bg-secondary: 10 10 10;
+    --bg-tertiary: 26 26 26;
+    --bg-hover: 42 42 42;
+    --text-primary: 228 228 231;
+    --text-secondary: 161 161 170;
+    --text-muted: 39 39 42;
+    --border: 39 39 42;
+  }
+
+  .light {
+    /* Light theme colors */
+    --bg-primary: 255 255 255;
+    --bg-secondary: 249 250 251;
+    --bg-tertiary: 243 244 246;
+    --bg-hover: 229 231 235;
+    --text-primary: 17 24 39;
+    --text-secondary: 75 85 99;
+    --text-muted: 156 163 175;
+    --border: 209 213 219;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    transition: var(--theme-transition);
+  }
+
+  body {
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: hsl(var(--bg-primary));
+    color: hsl(var(--text-primary));
+    transition: var(--theme-transition);
+  }
+
+  /* Reduced motion preferences */
+  .reduced-motion *,
+  .reduced-motion *::before,
+  .reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Keyboard navigation focus styles */
+  .keyboard-navigation *:focus-visible {
+    outline: 2px solid hsl(45, 29%, 35%);
+    outline-offset: 2px;
+  }
+
+  /* Screen reader only content */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Focus visible styles */
+  .focus\:not-sr-only:focus-visible {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+@layer components {
+  .container-clikxo {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-padding {
+    @apply py-xxl;
+  }
+  
+  .text-display {
+    @apply font-serif text-6xl md:text-8xl lg:text-9xl font-semibold leading-tight;
+  }
+  
+  .text-h1 {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight;
+  }
+  
+  .text-h2 {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight;
+  }
+  
+  .text-h3 {
+    @apply font-serif text-2xl md:text-3xl font-semibold leading-relaxed;
+  }
+  
+  .text-body {
+    @apply text-lg leading-relaxed text-neutral-400;
+  }
+  
+  .text-small {
+    @apply text-sm text-neutral-400;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center h-14 px-8 font-medium rounded-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    background-color: hsl(45, 29%, 35%);
+    color: hsl(var(--bg-primary));
+    border: 1px solid hsl(45, 29%, 35%);
+  }
+
+  .btn-primary:hover {
+    background-color: hsl(45, 29%, 25%);
+    border-color: hsl(45, 29%, 25%);
+    box-shadow: 0 0 16px 0 rgba(193, 157, 96, 0.3);
+  }
+
+  .btn-primary:focus {
+    box-shadow: 0 0 0 2px hsl(45, 29%, 35%), 0 0 16px 0 rgba(193, 157, 96, 0.2);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  
+  .input-field {
+    @apply w-full h-14 px-4 bg-neutral-800 text-neutral-200 border border-neutral-100 rounded-sm transition-all duration-300 focus:border-primary-500 focus:shadow-glow-primary focus:outline-none;
+  }
+  
+  .card {
+    @apply bg-neutral-800 rounded-md overflow-hidden transition-all duration-300;
+  }
+  
+  .glow-primary {
+    box-shadow: 0 0 16px 0 rgba(193, 157, 96, 0.2);
+  }
+}
+
+@layer utilities {
+  .active\:scale-98:active {
+    transform: scale(0.98);
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
